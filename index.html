@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E213A" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230E213A'/%3E%3Cpath d='M12 7h8M13 7v6.2l-5.3 9.2A2.4 2.4 0 0 0 9.8 26h12.4a2.4 2.4 0 0 0 2.1-3.6L19 13.2V7' fill='none' stroke='%23E3BF73' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10.2 21.5h11.6' stroke='%23E3BF73' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <title>CHEMICA 11 — Ôn tập Hóa học 11 Học kỳ I (Trắc nghiệm &amp; Đúng/Sai)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="lobby-shell">
+    <header class="poster-masthead">
+      <div class="masthead-art-layer" aria-hidden="true">
+        <img src="./assets/art/hero-chemistry.webp" width="1440" height="720" alt="" fetchpriority="high" />
+      </div>
+
+      <div class="masthead-content">
+        <div class="masthead-top-row">
+          <div class="monograph-mark">
+            <span class="monograph-dot" aria-hidden="true"></span>
+            <span>CHEMICA 11 · ÔN TẬP HÓA HỌC 11 HỌC KỲ I · THPT TRẦN HƯNG ĐẠO</span>
+          </div>
+
+          <div class="masthead-actions-row">
+            <button type="button" class="btn-masthead-ghost btn-tactile" data-toggle-theme aria-pressed="false" aria-label="Chuyển sang giao diện Tối">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" data-theme-icon aria-hidden="true">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+              </svg>
+              <span data-theme-label>Tối</span>
+            </button>
+            <button type="button" id="btn-share-lobby" class="btn-masthead-ghost btn-tactile">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"></circle>
+                <circle cx="6" cy="12" r="3"></circle>
+                <circle cx="18" cy="19" r="3"></circle>
+                <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"></path>
+              </svg>
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="masthead-grid">
+          <div>
+            <p class="poster-kicker">ATELIER HÓA HỌC 11 · NH&nbsp;2026–2027</p>
+            <h1 class="poster-title">Bàn Luyện Đề <span class="accent-italic">Trắc Nghiệm &amp; Đúng/Sai</span> Hóa Học 11</h1>
+            <p class="poster-subtitle">
+              Gồm 6 bài học kỳ I tách biệt hoàn toàn theo phong cách bàn soi tập trung từng câu. Tích hợp trọn vẹn Phần I (4 lựa chọn) và Phần II (Đúng/Sai 4 mệnh đề thang điểm lũy tiến), giải thích bản chất từng câu, sơ đồ soi phóng đại và chế độ luyện riêng câu sai.
+            </p>
+            <div class="masthead-stats-strip">
+              <span class="hero-metric-pill"><strong>6</strong> bài độc lập</span>
+              <span class="hero-metric-pill"><strong>107</strong> câu ABCD</span>
+              <span class="hero-metric-pill"><strong>12</strong> câu Đúng/Sai (48 ý)</span>
+              <span class="hero-metric-pill"><strong>20</strong> phương trình N &amp; S</span>
+            </div>
+          </div>
+
+          <aside class="masthead-summary-panel" aria-label="Tiến độ riêng từng bài">
+            <div class="overall-stat-row">
+              <span class="overall-stat-label">Sổ theo dõi 6 bài độc lập</span>
+              <span class="overall-stat-badge">Tự động lưu</span>
+            </div>
+            <div class="independent-ledger-list" id="independent-ledger-list">
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 5</span><span class="ledger-lesson-val">0 / 22 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 6</span><span class="ledger-lesson-val">0 / 14 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 7</span><span class="ledger-lesson-val">0 / 26 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 8</span><span class="ledger-lesson-val">0 / 22 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 9</span><span class="ledger-lesson-val">0 / 22 câu</span></div>
+              <div class="ledger-lesson-row"><span class="ledger-lesson-name">Bài 10</span><span class="ledger-lesson-val">0 / 13 câu</span></div>
+            </div>
+            <p class="overall-stat-caption" id="overall-stat-caption">
+              Mỗi bài lưu tiến độ và chấm điểm tách biệt ngay trên thiết bị của bạn.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <section class="plates-section" aria-labelledby="plates-heading">
+      <div class="plates-section-head">
+        <h2 id="plates-heading" class="plates-heading">Chọn 1 Trong 6 Bài Ôn Tập Độc Lập</h2>
+        <p class="plates-note">Chương 2: Bài 5 – 7 · Chương 3: Bài 8 – 10</p>
+      </div>
+
+      <div id="specimen-plates-grid" class="specimen-plates-grid">
+        <noscript>Bạn vui lòng bật JavaScript để tải dữ liệu câu hỏi Hóa học 11.</noscript>
+      </div>
+    </section>
+
+    <section class="equations-promo" aria-labelledby="eq-promo-heading">
+      <div class="equations-promo-copy">
+        <p class="equations-promo-kicker">PHẦN 4 TỰ LUẬN · ĐỀ CƯƠNG 11A6</p>
+        <h2 id="eq-promo-heading" class="equations-promo-title">Phòng Ôn Nhanh 20 Phương Trình Phản Ứng (Hợp chất O của N &amp; S)</h2>
+        <p class="equations-promo-desc">
+          Thẻ tự nhẩm ẩn vế sản phẩm và hệ số cân bằng — chạm để lật đáp án, lọc riêng nhóm Nitrogen hoặc Sulfur và đánh dấu phương trình đã thuộc.
+        </p>
+      </div>
+      <a href="./phuong-trinh.html" class="btn-equations-open btn-tactile">
+        <span id="eq-mastered-pill">20 phương trình</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <footer class="lobby-footer-guide">
+      <div>
+        <strong>Bàn luyện tập trung:</strong> Chọn <em>Tức thì</em> để xem đáp án &amp; lời giải thích ngay sau mỗi câu, hoặc chuyển sang <em>Trọn bài</em> để tự chấm điểm thang 10 giống thi thật.
+      </div>
+      <div class="kbd-guide-group" aria-label="Phím tắt máy tính">
+        <span>Phím tắt:</span>
+        <span class="kbd-chip">A–D / 1–4</span>
+        <span class="kbd-chip">← / →</span>
+        <span class="kbd-chip">Enter</span>
+      </div>
+    </footer>
+
+    <details class="source-disclosure">
+      <summary>Ghi chú biên soạn &amp; phạm vi bộ đề</summary>
+      <p>
+        Dữ liệu câu hỏi được số hóa đầy đủ từ SBT Hóa học 11 – HK1 (THPT Trần Hưng Đạo) và tờ đề cương ôn tập lớp 11A6 (Phần 2 Trắc nghiệm Đúng/Sai &amp; Phần 4 Tự luận 20 phương trình).
+      </p>
+      <p>
+        Phần Đúng/Sai của Bài 5 (3 câu), Bài 7 (4 câu) và Bài 9 (5 câu) đã được gộp chuẩn 4 mệnh đề a, b, c, d với thang điểm lũy tiến 0,10 – 0,25 – 0,50 – 1,00 điểm. Riêng Bài 6 (chưa có ảnh Đúng/Sai), Bài 8 và Bài 10 (một nửa chữ của mệnh đề bị cắt/che ở mép ảnh gốc) không tự điền đoán để giữ trung thực 100% với đề bài.
+      </p>
+    </details>
+  </main>
+
+  <script src="./quiz-data.js"></script>
+  <script src="./chemica-core.js"></script>
+  <script src="./lobby.js"></script>
+</body>
+</html>
