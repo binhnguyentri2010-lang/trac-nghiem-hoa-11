@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 320" width="280" height="320" role="img" aria-label="Dụng cụ thủy tinh hình quả lê có nút phía trên và khóa ở ống dưới">
+  <defs>
+    <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="35%" stop-color="#E7F1FA" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#CBDDF0" stop-opacity="0.52"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D5ECFB"/>
+      <stop offset="100%" stop-color="#9ACCEB"/>
+    </linearGradient>
+    <linearGradient id="acidGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8E7BF"/>
+      <stop offset="100%" stop-color="#DFB86B"/>
+    </linearGradient>
+    <linearGradient id="oilGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6D585"/>
+      <stop offset="100%" stop-color="#D1952A"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#132238"/>
+    </marker>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1F6FA8"/>
+    </marker>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#9B7228"/>
+    </marker>
+  </defs>
+  <rect width="280" height="320" rx="12" fill="#FCFBF8"/>
+  <style>
+    text { font-family: 'Plus Jakarta Sans', 'Segoe UI', -apple-system, sans-serif; fill: #132238; }
+    .lbl { font-size: 13px; font-weight: 600; }
+    .lbl-sm { font-size: 11.5px; font-weight: 600; fill: #485A73; }
+    .lbl-bold { font-size: 15px; font-weight: 800; }
+    .tag-letter { font-size: 18px; font-weight: 800; fill: #0E223B; }
+    .sub { font-size: 0.74em; }
+  </style>
+  
+  <ellipse cx="140" cy="34" rx="18" ry="5" fill="#DCE8F5" stroke="#233C5E" stroke-width="2"/>
+  <path d="M126,35 L129,56 L151,56 L154,35" fill="url(#glassGrad)" stroke="#233C5E" stroke-width="2"/>
+  <path d="M124,56 L124,72 Q124,80 112,92 C86,118 82,148 96,178 L131,236 L131,296 L149,296 L149,236 L184,178 C198,148 194,118 168,92 Q156,80 156,72 L156,56 Z" fill="url(#glassGrad)" stroke="#233C5E" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M108,116 C97,135 98,154 108,174 L126,206" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.75"/>
+  <rect x="120" y="54" width="40" height="7" rx="3" fill="#E6F0FA" stroke="#233C5E" stroke-width="2"/>
+  <rect x="122" y="248" width="36" height="12" rx="4" fill="#D4DEE9" stroke="#233C5E" stroke-width="2"/>
+  <rect x="158" y="240" width="12" height="28" rx="4" fill="#9B7228" stroke="#132238" stroke-width="1.8"/>
+  <line x1="164" y1="244" x2="164" y2="264" stroke="#F8E7BF" stroke-width="1.4"/>
+  <path d="M131,294 L149,290 L149,296 L131,300 Z" fill="#233C5E" opacity="0.25"/>
+
+</svg>
