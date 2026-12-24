@@ -1,0 +1,113 @@
+/* Ba câu mẫu học kỳ II. Màu lấy từ biến của từng trang gốc. */
+a.t-mau { display: grid; grid-template-columns: 210px 1fr; align-items: center; min-height: 0; padding: 0; font-weight: 400; gap: 22px; margin: 26px 0 30px; border: 1px solid var(--rule, var(--border)); border-radius: 16px; background: var(--surface); color: var(--ink); text-decoration: none; overflow: hidden; transition: border-color .2s, transform .2s }
+.t-mau img { display: block; align-self: stretch; width: 100%; height: 100%; min-height: 136px; max-height: 170px; object-fit: cover }
+.t-mau>span { display: grid; gap: 5px; padding: 14px 20px 14px 0 }
+.t-mau b { font: 700 20px/1.3 var(--font-display, var(--font-serif)); text-wrap: balance }
+.t-mau span span { color: var(--ink-secondary); font-size: 15px; line-height: 1.5 }
+.t-mau:hover { border-color: var(--brass); transform: translateY(-2px) }
+.t-mau:focus-visible, .t-m-buoc button:focus-visible, .t-m3 :focus-visible, .t-ly :focus-visible, .g :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px }
+:root:not([data-them="1"]) .t-mau { display: none }
+@media (max-width: 560px) { a.t-mau { grid-template-columns: 116px 1fr; gap: 14px; margin: 20px 0 24px } .t-mau img { min-height: 128px } .t-mau>span { padding: 12px 12px 12px 0 } .t-mau b { font-size: 16.5px } .t-mau span span { font-size: 14px } }
+
+/* phân số hai tầng cho trang không có KaTeX */
+.ps { display: inline-grid; justify-items: center; vertical-align: middle; margin: 4px 2px; font-size: .92em; line-height: 1.22 }
+.ps>span:first-child { padding: 0 4px 2px; border-bottom: 1.4px solid }
+.ps>span:last-child { padding: 2px 4px 0 }
+
+/* khung từng bước */
+.t-m-hop { margin: 0 0 16px }
+.t-m-buoc { min-width: 0 }
+.t-m-so { display: flex; gap: 8px; margin: 12px 0 10px }
+.t-m-so [data-i] { flex: none; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--rule-strong, var(--border-strong)); border-radius: 50%; background: var(--surface); color: var(--ink-secondary); font: 700 16px/1 var(--font-sans); cursor: pointer; transition: background .2s, color .2s, border-color .2s }
+.t-m-so .qua { border-color: var(--brass); color: var(--brass) }
+.t-m-so [aria-pressed=true] { background: var(--navy); border-color: var(--navy); color: #fff }
+[data-theme=dark] .t-m-so [aria-pressed=true] { background: var(--brass); border-color: var(--brass); color: #152131 }
+.t-m-loi h4 { margin: 0 0 6px; font: 700 17px/1.35 var(--font-sans); color: var(--ink) }
+.t-m-loi div { font-size: 16px; line-height: 1.72; color: var(--ink) }
+.t-m-loi .katex { font-size: 1.04em }
+.t-m-tiep { min-height: 44px; margin: 0 0 0 auto; white-space: nowrap; padding: 0 18px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font: 650 15px/1 var(--font-sans); cursor: pointer }
+[data-theme=dark] .t-m-tiep { background: var(--brass); color: #152131 }
+
+/* Toán: hình 3D */
+.t-m3 { margin: 0 }
+.t-m3-khung { position: relative; height: 330px; border: 1px solid var(--rule); border-radius: 14px; background: radial-gradient(90% 80% at 34% 22%, #fffdf8, #f3ede0 58%, #e3dccb); touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; overflow: hidden }
+[data-theme=dark] .t-m3-khung { background: radial-gradient(90% 80% at 34% 22%, #2a4058, #1b2d42 60%, #142131) }
+.dang-keo { cursor: grabbing }
+.t-m3-khung canvas { display: block; width: 100%; height: 100% }
+.t-m3-ten span { position: absolute; left: 0; top: 0; font: italic 600 20px/1 "Times New Roman", Times, serif; color: #1d3550; pointer-events: none; text-shadow: 0 0 3px #f6f0e3, 0 0 3px #f6f0e3, 0 0 6px #f6f0e3 }
+.t-m3-ten .m-dung { color: #94570f }
+[data-theme=dark] .t-m3-ten span { color: #dbe7f3; text-shadow: 0 0 4px #1b2d42, 0 0 4px #1b2d42 } [data-theme=dark] .t-m3-ten .m-dung { color: #f0c27c }
+.t-m3-chan { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px }
+.t-m3-nut { flex: none; display: flex; gap: 6px }
+.t-m3-nut button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--rule); border-radius: 12px; background: var(--surface); color: var(--ink-secondary); cursor: pointer }
+.t-m3-nut [aria-pressed=true] { color: var(--brass) }
+.t-m3-nut svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.t-m3-chu { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 !important; font-size: 14px; line-height: 1.5; color: var(--ink-secondary) }
+.t-m3-chu span:before { content: ""; display: inline-block; width: 14px; height: 4px; margin: 0 5px 3px 0; border-radius: 2px; background: #2b4763 }
+.t-m3-chu .m-dung:before { background: #b8741f } .t-m3-chu .m-kq:before { background: #1b7a55 }
+[data-theme=dark] .t-m3-chu .m-de:before { background: #b9d0e6 } [data-theme=dark] .t-m3-chu .m-dung:before { background: #e3aa55 } [data-theme=dark] .t-m3-chu .m-kq:before { background: #58c79a }
+.t-m3-loi { padding: 24px; font-size: 15px }
+.feedback:has(.t-m-hop) { scroll-margin-top: 92px }
+.feedback>.t-m-hop { margin: 12px 0 4px }
+@media (min-width: 720px) { .co-buoc .t-ly { display: grid; grid-template-columns: 1.12fr 1fr; gap: 14px 20px; align-items: start } .t-ly-sau, .t-ly-chu { grid-column: 1/-1 } .t-ly-sau:not([hidden]) { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0 20px } .t-ly-sau .t-ly-nut { grid-template-columns: 1fr; align-content: start } .t-m-hop.co-buoc:has(.t-m3) { display: grid; grid-template-columns: 1.12fr 1fr; gap: 0 20px; align-items: start } .co-buoc .t-m-so { margin-top: 0 } .co-buoc .t-m3-khung { height: 380px } }
+@media (max-width: 400px) { .t-m-so { gap: 6px } .t-m-tiep { padding: 0 12px } .t-m3-khung { height: clamp(230px, 38svh, 300px) } }
+
+/* Lý: khay hai điện tích */
+.t-ly { margin: 16px 0 }
+.co-buoc .t-ly { margin: 0 }
+.t-ly-khay { position: relative; aspect-ratio: 4/3; border-radius: 14px; overflow: hidden; background: #d9d2c2 center/cover; touch-action: none; user-select: none; -webkit-user-select: none; cursor: default }
+.t-ly-khay canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+.t-ly-khay.tren { cursor: grab } .t-ly-khay.dang-keo { cursor: grabbing }
+.t-ly-nut { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; margin: 12px 0 0 }
+.t-ly-nut label { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; font-size: 15px; color: var(--ink-secondary) }
+.t-ly-nut label:last-child { grid-column: 1/-1 }
+.t-ly-nut output { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums }
+.t-ly-nut input { grid-column: 1/-1; width: 100%; height: 40px; margin: 0; accent-color: var(--brass) }
+.t-ly-so { margin: 8px 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface-tinted, var(--bg-subtle)); overflow-x: auto; font-size: 15.5px; line-height: 1.6 }
+.t-ly-so b { font-size: 17px }
+.t-ly-doi { display: block; width: 100%; height: 150px; margin-top: 10px }
+.t-ly-chu { margin: 8px 2px 0; font-size: 14px; line-height: 1.5; color: var(--ink-secondary) }
+
+/* Hoá: ghép phương trình */
+.g { max-width: 1080px; margin: 0 auto; padding: 24px 20px 60px; display: grid; grid-template: "ong dau" auto "ong khay" auto "ong tin" 1fr / minmax(300px, 420px) 1fr; gap: 0 38px; align-items: start }
+.g-dau { grid-area: dau } .g-khay { grid-area: khay } .g-tin { grid-area: tin }
+.g h1 { margin: 0 0 8px; font: 700 27px/1.25 var(--font-serif); text-wrap: balance; color: var(--ink) }
+.g-de { margin: 0 0 16px; font-size: 17px; line-height: 1.55; color: var(--ink-secondary) } .g-de b { color: var(--ink) }
+.g-ong { grid-area: ong; position: relative; aspect-ratio: 4/5; border-radius: 20px; overflow: hidden; background: #7f9aa2; box-shadow: var(--shadow-md) }
+.g-ong img { display: block; width: 100%; height: 100%; object-fit: cover }
+.g-ong canvas { position: absolute }
+.g-ong.nhan:after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 3px var(--brass-bright) }
+.g-rua { position: absolute; left: 12px; bottom: 12px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: #0e213ad9; color: #fff; font: 650 15px/1 var(--font-sans); cursor: pointer }
+.g-pt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 9px; margin: 0 0 16px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); font: 650 20px/1.3 var(--font-sans); color: var(--ink) }
+.g-o { display: inline-grid; place-items: center; min-width: 82px; height: 46px; padding: 0 8px; border: 2px dashed var(--border-strong); border-radius: 11px; color: var(--ink-secondary) }
+.g-o.co { border: 2px solid var(--brass); color: var(--ink) } .g-o.dung { border: 2px solid var(--emerald-border); background: var(--emerald-soft); color: var(--emerald-ink) }
+.g-o.sai { border: 2px solid var(--ruby-border); color: var(--ruby-ink) }
+.g-o.he { min-width: 44px }
+.g-khay { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px }
+.g-chat { display: grid; justify-items: center; align-content: start; gap: 6px; padding: 0 0 9px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); font: 650 16px/1.25 var(--font-sans); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; transition: transform .2s, border-color .2s, opacity .2s }
+.g-chat img { width: 100%; aspect-ratio: 1; object-fit: cover; pointer-events: none }
+.g-chat small { display: block; font-weight: 450; font-size: 13px; color: var(--ink-secondary) }
+.g-chat:hover:not(:disabled) { border-color: var(--brass); transform: translateY(-2px) }
+.g-chat:disabled { opacity: .45; cursor: default }
+.g-bay { position: fixed; z-index: 50; left: 0; top: 0; width: 88px; height: 88px; border-radius: 50%; object-fit: cover; box-shadow: 0 14px 30px #0006; pointer-events: none }
+.g-tin { margin: 16px 0 0; font-size: 16.5px; line-height: 1.6; color: var(--ink); scroll-margin-bottom: 20px }
+.g-tin b { display: block; margin-bottom: 3px; font-size: 18px }
+.g-tin .dung { color: var(--emerald-ink) } .g-tin .sai { color: var(--ruby-ink) }
+.g-chon { display: flex; flex-wrap: wrap; gap: 9px; margin: 12px 0 0 }
+.g-chon button { min-width: 50px; min-height: 48px; padding: 0 16px; border: 1.5px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); font: 700 17px/1 var(--font-sans); cursor: pointer }
+.g-chon button.chinh { background: var(--navy); border-color: var(--navy); color: #fff; font-size: 15.5px }
+.g-chon button:disabled { opacity: .4 }
+/* điện thoại: ống bên trái, năm chất xếp dọc bên phải, vừa một màn hình */
+@media (max-width: 720px) {
+  .g { grid-template: "dau dau" auto "ong khay" auto "tin tin" auto / 1fr 134px; gap: 0 10px; padding: 12px 14px 40px; max-width: 620px; align-items: stretch }
+  .g h1 { margin-bottom: 4px; font-size: 19px } .g-de { margin-bottom: 10px; font-size: 16px; line-height: 1.45 }
+  .g-pt { flex-wrap: nowrap; justify-content: center; gap: 5px; padding: 8px 6px; margin-bottom: 10px; font-size: 15.5px; white-space: nowrap } .g-o { min-width: 60px; height: 40px; padding: 0 5px; border-radius: 9px } .g-o.he { min-width: 34px }
+  .g-ong { aspect-ratio: auto; height: clamp(330px, 47svh, 460px); border-radius: 16px }
+  .g-khay { grid-template-columns: 1fr; gap: 7px } .g-chat { grid-template-columns: 58px 1fr; align-content: stretch; align-items: center; justify-items: start; gap: 9px; padding: 0; border-radius: 12px; text-align: left } .g-chat img { height: 100%; aspect-ratio: auto; min-height: 0 } .g-chat small { font-size: 12.5px }
+  .g-tin { margin-top: 12px; font-size: 16px } .g-chon { margin-top: 9px }
+}
+@media (max-width: 350px) { .g { grid-template-columns: 1fr 112px } .g-chat { grid-template-columns: 46px 1fr; gap: 6px; font-size: 14.5px } .g-pt { font-size: 14px; gap: 3px } .g-o { min-width: 52px } }
+@media (prefers-reduced-motion: reduce) { .t-mau, .g-chat, .t-m-so button { transition: none } }
+.verdict-banner { scroll-margin-top: 104px }
+@media (min-width: 720px) { .verdict-banner { scroll-margin-top: 150px } }
+.t-m-loi .katex-display { margin: .55em 0 }
