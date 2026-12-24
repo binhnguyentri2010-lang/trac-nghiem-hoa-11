@@ -67,18 +67,29 @@ void main(){
  gl_FragColor=vec4(ra.rgb*ra.a,ra.a);
 }`;
   const U = { muc: 830, rung: 0, tua: 0, lang: 0, xanh: 0, khi: 0, ran: 0, ranB: 0, rot: 0, rotRan: 0, tanM: 0, mA: [0, 0, 0], mB: [0, 0, 0], mR: [0, 0, 0], kim: [0, 0] };
-  let gl, vt = {}, ho = 0, viec = [], bd = 0;
+  let gl, g2, vt = {}, ho = 0, viec = [], bd = 0;
   const tai = u => new Promise((ok, no) => { const i = new Image; i.onload = () => ok(i); i.onerror = no; i.src = u });
-  const san = (async () => {
-    gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true }); if (!gl) return; const p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(o)); gl = null; return } gl.attachShader(p, o) }
+  const san = (async () => { await 0;
+    gl = cv.getContext('webgl', { premultipliedAlpha: true, alpha: true }); if (!gl) { g2 = cv.getContext('2d'); return co_() } const p = gl.createProgram(); for (const [k, s] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const o = gl.createShader(k); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) { console.error(gl.getShaderInfoLog(o)); gl = null; return } gl.attachShader(p, o) }
     gl.linkProgram(p); gl.useProgram(p); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); const a = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
     const im = await Promise.all([ONG_ANH.ong, ONG_ANH.nen].map(tai)); im.forEach((i, k) => { gl.activeTexture(gl.TEXTURE0 + k); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, i); for (const [n, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, n, v) });
     for (const n of ['ong', 'nen', 'px', 't', ...Object.keys(U)]) vt[n] = gl.getUniformLocation(p, n); gl.uniform1i(vt.ong, 0); gl.uniform1i(vt.nen, 1); co_();
   })().catch(e => { console.error(e); gl = null });
   const ve = () => { if (!ho) ho = requestAnimationFrame(khung) };
+  // máy không bật được WebGL: vẽ chất lỏng, kết tủa, bọt khí bằng canvas thường
+  function phang(t) {
+    const g = g2, k = cv.width / 280, rgb = (c, l = 1) => `rgb(${c.map(v => Math.min(255, v * 255 * l) | 0)})`; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 280, 840); g.save(); g.beginPath(); g.moveTo(20, 0); g.lineTo(20, 703); g.arc(140, 703, 120, Math.PI, 0, true); g.lineTo(260, 0); g.clip();
+    const ngang = (a, b, c) => { const d = g.createLinearGradient(20, 0, 260, 0); d.addColorStop(0, a); d.addColorStop(.3, b); d.addColorStop(1, c); return d }, day = 824, o = U.muc < 822;
+    if (o) { g.fillStyle = ngang('rgba(70,100,110,.55)', 'rgba(225,238,240,.28)', 'rgba(60,90,100,.55)'); g.fillRect(0, U.muc, 280, 600); if (U.xanh) { g.globalAlpha = U.xanh; g.fillStyle = ngang('rgba(20,70,165,.85)', 'rgba(70,140,225,.7)', 'rgba(15,60,150,.85)'); g.fillRect(0, U.muc, 280, 600); g.globalAlpha = 1 }
+      if (U.tua) { const y1 = U.muc + (day - U.muc) * Math.min(1, U.tua * 1.2), mt = U.muc + (day - 80 - U.muc) * U.lang, d = g.createLinearGradient(0, U.muc, 0, y1 + 40); d.addColorStop(0, `rgba(245,243,236,${.95 - .7 * U.lang})`); d.addColorStop(Math.min(.98, Math.max(.02, (mt - U.muc) / (y1 + 40 - U.muc))), `rgba(245,243,236,${.95 - .45 * U.lang})`); d.addColorStop(1, `rgba(245,243,236,${U.tua < .84 ? 0 : .97})`); g.fillStyle = d; g.fillRect(0, U.muc, 280, y1 + 40 - U.muc) }
+      g.fillStyle = 'rgba(255,255,255,.45)'; g.fillRect(20, U.muc - 2, 240, 4) }
+    for (const [c, a, b] of [[U.mA, 0, U.ran], [U.mB, U.ran, U.ranB]]) if (b > 1) { let z = 5; for (let y = day - a; y > day - a - b; y -= 4) for (let x = 22; x < 258; x += 4) { z = z * 16807 % 2147483647; g.fillStyle = rgb(c, .6 + .8 * (z % 100) / 100); g.fillRect(x, y - 4, 4.4, 4.4) } }
+    if (o && U.khi) for (let i = 0; i < 30 * U.khi; i++) { const f = (i * .618 + t / 1000 * (.18 + (i % 7) * .03)) % 1, x = 140 + ((i * 97) % 170 - 85) * (.5 + .5 * f), y = day - U.ran - f * (day - U.ran - U.muc - 6), r = 2.5 + (i % 4); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.3; g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke() }
+    if (U.rot) { g.fillStyle = `rgba(230,242,245,${.6 * U.rot})`; g.fillRect(118, 0, 8, Math.min(U.muc, day)) } if (U.rotRan) for (let i = 0; i < 40; i++) { const f = (i * .37 + t / 700) % 1; g.fillStyle = rgb(U.mR); g.fillRect(118 + (i * 53) % 34, f * f * (day - U.ran - U.ranB), 4, 4) } g.restore();
+  }
   function khung(t) {
     ho = 0; viec = viec.filter(v => { const k = Math.min(1, Math.max(0, (t - v.t) / v.d)); if (t >= v.t) { if (!v.tu) { v.tu = U[v.n] } U[v.n] = v.tu + (v.den - v.tu) * (v.e ? v.e(k) : k); if (k === 1) v.xong?.() } return k < 1 });
-    if (!gl || !vt.t) return; const s = (t - bd) / 1000; gl.uniform2f(vt.px, cv.width, cv.height); gl.uniform1f(vt.t, nhe ? 3 : s); for (const [n, v] of Object.entries(U)) Array.isArray(v) ? gl['uniform' + v.length + 'fv'](vt[n], v) : gl.uniform1f(vt[n], v); gl.drawArrays(gl.TRIANGLES, 0, 3); if (viec.length || (U.khi > 0 && !nhe)) ve();
+    if (g2) { phang(t); if (viec.length || (U.khi > 0 && !nhe)) ve(); return } if (!gl || !vt.t) return; const s = (t - bd) / 1000; gl.uniform2f(vt.px, cv.width, cv.height); gl.uniform1f(vt.t, nhe ? 3 : s); for (const [n, v] of Object.entries(U)) Array.isArray(v) ? gl['uniform' + v.length + 'fv'](vt[n], v) : gl.uniform1f(vt[n], v); gl.drawArrays(gl.TRIANGLES, 0, 3); if (viec.length || (U.khi > 0 && !nhe)) ve();
   }
   // ảnh ống phủ kín khung (object-fit: cover), canvas đặt đúng chỗ ống
   function co_() { const w = $('.g-ong').clientWidth, h = $('.g-ong').clientHeight, k = Math.max(w / 880, h / 1100), x = (w - 880 * k) / 2, y = (h - 1100 * k) / 2; Object.assign(cv.style, { left: x + 300 * k + 'px', top: y + 110 * k + 'px', width: 280 * k + 'px', height: 840 * k + 'px' }); const p = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(280 * k * p); cv.height = Math.round(840 * k * p); if (gl) gl.viewport(0, 0, cv.width, cv.height); ve() }
